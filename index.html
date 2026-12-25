@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IRON MAN: STEEL SKIES — SEA Presents</title>
+<meta name="description" content="Fly, fight and destroy-free the skyline. A browser flight game in powered armor — SEA Presents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2308121e' stroke='%2367e8f9' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23a5f3fc'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="gameCanvas" aria-label="Iron Man Steel Skies 3D game"></canvas>
+<div id="vignette"></div>
+<div id="damageFlash"></div>
+
+<!-- LOADER -->
+<div id="loader" class="screen">
+  <img class="loaderPoster" src="assets/poster-ignition.jpg" alt="">
+  <div class="loaderShade"></div>
+  <div class="loaderInner">
+    <div class="presentsTop">SEA PRESENTS</div>
+    <div class="arcLogo big"><span></span></div>
+    <h1>IRON MAN</h1>
+    <p class="loaderSub">STEEL&nbsp;SKIES&nbsp;&middot;&nbsp;MARK&nbsp;PROTOCOL</p>
+    <div class="loadBar"><i id="loadFill"></i></div>
+    <p id="loadText" class="loadText">Assembling Mark armor&hellip;</p>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<header id="topbar">
+  <div class="brand">
+    <div class="arcLogo"><span></span></div>
+    <div class="brandText">
+      <strong>IRON MAN</strong>
+      <small>STEEL SKIES</small>
+    </div>
+  </div>
+  <div class="topSpecs" id="topSpecs">
+    <div class="spec"><label>Top speed</label><b><span id="specSpeed">367</span><small> km/h</small></b></div>
+    <div class="spec"><label>Impact</label><b><span id="specImpact">1.00</span><small> &times;</small></b></div>
+    <div class="spec"><label>Full boost</label><b><span id="specBoost">6.1</span><small> s</small></b></div>
+    <div class="spec modeSpec"><label>Profile</label><b id="specClass">Balanced</b></div>
+  </div>
+  <nav class="topActions">
+    <button id="btnTrailer" class="ghostBtn" title="Watch trailer (T)">&#9654; Trailer</button>
+    <button id="btnManualTop" class="ghostBtn" title="Flight manual (H)">Manual</button>
+    <button id="btnSettingsTop" class="ghostBtn" title="Settings">Settings</button>
+    <button id="btnStatsTop" class="ghostBtn" title="Statistics">Stats</button>
+  </nav>
+</header>
+
+<!-- HANGAR / SUIT SELECT -->
+<main id="hangarUI">
+  <aside class="panel suitPanel">
+    <div class="suitTopRow">
+      <span id="suitIndex" class="suitIndex">01 / 09</span>
+      <span id="suitClass" class="chip">Balanced</span>
+    </div>
+    <h2 id="suitName">TITAN PRIME</h2>
+    <p id="suitMark" class="suitMark">MARK I &mdash; TITAN PRIME</p>
+    <p id="suitDesc" class="suitDesc">The definitive all-rounder. Tuned repulsors, balanced thrusters and armor that shrugs off a skyline.</p>
+    <div class="statBars">
+      <div class="statRow"><span>Top speed</span><div class="bar"><i id="barSpeed"></i></div><b id="valSpeed">367 km/h</b></div>
+      <div class="statRow"><span>Impact</span><div class="bar"><i id="barImpact"></i></div><b id="valImpact">1.00&times;</b></div>
+      <div class="statRow"><span>Full boost</span><div class="bar"><i id="barBoost"></i></div><b id="valBoost">6.1 s</b></div>
+      <div class="statRow"><span>Armor</span><div class="bar armorBar"><i id="barArmor"></i></div><b id="valArmor">100</b></div>
+      <div class="statRow"><span>Agility</span><div class="bar"><i id="barAgility"></i></div><b id="valAgility">72</b></div>
+    </div>
+    <div class="suitNavHint"><kbd>Y</kbd> Next suit &nbsp;<kbd>Enter</kbd> Launch &nbsp;<kbd>&larr;</kbd><kbd>&rarr;</kbd> Browse</div>
+    <div class="armorColorRow" id="armorColorRow" title="Armor finish"></div>
+  </aside>
+
+  <div class="hangarBottom">
+    <div class="modeSwitch" role="tablist" aria-label="Game mode">
+      <button id="modeFree" class="modeBtn active">Free Flight</button>
+      <button id="modeInvasion" class="modeBtn">Invasion</button>
+    </div>
+    <div id="suitCards" class="suitCards"></div>
+    <button id="btnLaunch" class="launchBtn"><span class="launchArc"></span> LAUNCH SUIT <small>Hold W + Shift at the tower edge</small></button>
+    <p class="hangarHint">Drag to rotate &middot; Scroll to zoom &middot; Press <kbd>H</kbd> for the flight manual</p>
+  </div>
+
+  <button id="suitPrev" class="sideArrow left" aria-label="Previous suit">&#8249;</button>
+  <button id="suitNext" class="sideArrow right" aria-label="Next suit">&#8250;</button>
+</main>
+
+<!-- FLIGHT HUD -->
+<div id="hud" class="hidden">
+  <div id="compass"><div id="compassStrip">N&nbsp;&nbsp;&nbsp;NE&nbsp;&nbsp;&nbsp;E&nbsp;&nbsp;&nbsp;SE&nbsp;&nbsp;&nbsp;S&nbsp;&nbsp;&nbsp;SW&nbsp;&nbsp;&nbsp;W&nbsp;&nbsp;&nbsp;NW&nbsp;&nbsp;&nbsp;N</div><div class="compassNeedle"></div></div>
+  <div id="objectivePanel" class="hudPanel">
+    <label>OBJECTIVE</label>
+    <b id="objTitle">Take flight</b>
+    <small id="objDetail">Hold W + Shift to leave the tower</small>
+    <div class="objProgress"><i id="objProgressFill"></i></div>
+  </div>
+  <div id="hudTopRight">
+    <span id="fpsCounter" class="chip hidden">60 FPS</span>
+    <span id="hudMode" class="chip">FREE FLIGHT</span>
+    <span id="hudTimer" class="chip">00:00</span>
+  </div>
+  <div id="crosshair"><span class="chRing"></span><span class="chDot"></span><span class="chTick t"></span><span class="chTick b"></span><span class="chTick l"></span><span class="chTick r"></span></div>
+  <div id="hitmarker"></div>
+  <div id="targetMarker"><i></i><span id="targetMarkerText">RING 240m</span></div>
+  <div id="toast"></div>
+  <div id="trickPop"></div>
+
+  <div class="hudBottomLeft">
+    <div class="hudSuitName"><span id="hudSuitIndex">01</span> <b id="hudSuitName">TITAN PRIME</b></div>
+    <div class="meterLabel"><span>Armor</span><b id="hudArmorVal">100</b></div>
+    <div class="meter armorMeter"><i id="hudArmorFill"></i></div>
+    <div class="meterLabel"><span>Thruster energy</span><b id="hudEnergyVal">100%</b></div>
+    <div class="meter energyMeter"><i id="hudEnergyFill"></i></div>
+    <div class="hudReadout">
+      <div><b id="hudSpeed">0</b><small>KM/H</small></div>
+      <div class="readAlt"><b id="hudAlt">68</b><small>M</small></div>
+      <div><b id="hudScore">0</b><small>SCORE</small></div>
+    </div>
+  </div>
+
+  <div class="hudBottomCenter">
+    <div id="weaponSlots">
+      <div class="wslot active" data-w="0"><kbd>1</kbd><span>Pulse</span></div>
+      <div class="wslot" data-w="1"><kbd>2</kbd><span>Burst</span></div>
+      <div class="wslot" data-w="2"><kbd>3</kbd><span>Missile</span></div>
+      <div class="wslot" data-w="3"><kbd>4</kbd><span>EMP</span></div>
+      <div class="wslot" data-w="4"><kbd>5</kbd><span>Scatter</span></div>
+      <div class="wslot" data-w="5"><kbd>6</kbd><span>Railgun</span></div>
+    </div>
+    <div class="weaponHint"><kbd>LMB</kbd> Fire &nbsp;<kbd>RMB</kbd> Chest beam &nbsp;<kbd>X</kbd> EMP blast</div>
+  </div>
+
+  <div class="hudBottomRight hudPanel">
+    <div><kbd>Space</kbd> Lift <kbd>Shift</kbd> Boost <kbd>U</kbd> Loop <kbd>V</kbd> Flip</div>
+    <div><kbd>J</kbd> Strike <kbd>K</kbd> Guard <kbd>L</kbd> Dodge <kbd>Tab</kbd> Focus</div>
+    <div class="dim"><kbd>F</kbd> Flight <kbd>C</kbd> Descend <kbd>G</kbd> Pier <kbd>Home</kbd> Tower <kbd>H</kbd> Manual</div>
+  </div>
+
+  <div id="flightHint" class="hidden">Click the sky to capture the mouse &mdash; <b>W A S D</b> fly &middot; <b>Space</b> lift &middot; <b>Shift</b> boost &middot; <b>F</b> land</div>
+</div>
+
+<!-- TOUCH CONTROLS -->
+<div id="touchUI" class="hidden">
+  <div id="joyBase"><div id="joyNub"></div></div>
+  <div class="touchBtns">
+    <button data-touch="lift">LIFT</button>
+    <button data-touch="boost">BOOST</button>
+    <button data-touch="fire">FIRE</button>
+    <button data-touch="beam">BEAM</button>
+    <button data-touch="down">DOWN</button>
+  </div>
+</div>
+
+<!-- PAUSED -->
+<div id="pauseOverlay" class="overlay hidden">
+  <div class="panel menuPanel">
+    <div class="presentsMini">SEA PRESENTS</div>
+    <h2>Paused</h2>
+    <p id="pauseSub" class="menuSub">Individual view is active.</p>
+    <div class="menuBtns">
+      <button id="btnResume" class="primaryBtn">Resume flight</button>
+      <button id="btnRestart" class="menuBtn">Restart encounter <kbd>R</kbd></button>
+      <button id="btnPauseManual" class="menuBtn">Flight manual <kbd>H</kbd></button>
+      <button id="btnPauseSettings" class="menuBtn">Settings</button>
+      <button id="btnPauseStats" class="menuBtn">Statistics</button>
+      <button id="btnHangar" class="menuBtn">Return to hangar</button>
+    </div>
+    <div class="menuFooter">IRON MAN: STEEL SKIES &middot; SEA PRESENTS</div>
+  </div>
+</div>
+
+<!-- ARMOR OFFLINE -->
+<div id="offlineOverlay" class="overlay hidden">
+  <div class="panel menuPanel danger">
+    <div class="arcLogo dead"><span></span></div>
+    <h2>Armor offline</h2>
+    <p class="menuSub">J.A.R.V.I.S. reports catastrophic suit failure.</p>
+    <p>Press <kbd>R</kbd> to restart the encounter.</p>
+    <div class="menuBtns">
+      <button id="btnOfflineRestart" class="primaryBtn">Restart encounter <kbd>R</kbd></button>
+      <button id="btnOfflineHangar" class="menuBtn">Return to hangar</button>
+    </div>
+    <div class="menuFooter">SEA PRESENTS</div>
+  </div>
+</div>
+
+<!-- VICTORY -->
+<div id="victoryOverlay" class="overlay hidden">
+  <div class="panel menuPanel victory">
+    <div class="presentsMini">SEA PRESENTS</div>
+    <h2>Skyline secured</h2>
+    <p class="menuSub" id="victoryText">Officer, the city is yours.</p>
+    <div class="statGrid small">
+      <div><label>Final score</label><b id="vicScore">0</b></div>
+      <div><label>Time</label><b id="vicTime">00:00</b></div>
+      <div><label>Drones down</label><b id="vicDrones">0</b></div>
+      <div><label>Rings cleared</label><b id="vicRings">0</b></div>
+    </div>
+    <div class="menuBtns">
+      <button id="btnVictoryContinue" class="primaryBtn">Keep flying</button>
+      <button id="btnVictoryHangar" class="menuBtn">Return to hangar</button>
+    </div>
+    <div class="menuFooter">IRON MAN: STEEL SKIES &middot; SEA PRESENTS</div>
+  </div>
+</div>
+
+<!-- FLIGHT MANUAL -->
+<div id="manualOverlay" class="overlay hidden">
+  <div class="panel widePanel">
+    <div class="panelHead"><div><div class="presentsMini left">SEA PRESENTS</div><h2>Flight manual</h2></div><button class="closeBtn" data-close="manualOverlay">&times;</button></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="tabControls">Controls</button>
+      <button class="tab" data-tab="tabTricks">Tricks &amp; combat</button>
+      <button class="tab" data-tab="tabSystem">System &amp; credits</button>
+    </div>
+    <div id="tabControls" class="tabPage">
+      <p class="tipLine" id="pinTip">Tip: Hold <kbd>W</kbd> + <kbd>Shift</kbd> on the tower runway for a heroic launch.</p>
+      <table class="ctlTable">
+        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + mouse</td><td>Move and steer</td></tr>
+        <tr><td><kbd>Space</kbd> / <kbd>C</kbd></td><td>Lift off and climb / descend and land</td></tr>
+        <tr><td><kbd>Shift</kbd> / <kbd>F</kbd></td><td>Boost / toggle flight</td></tr>
+        <tr><td><kbd>LMB</kbd> / <kbd>RMB</kbd></td><td>Fire weapon / chest beam</td></tr>
+        <tr><td><kbd>1</kbd>&ndash;<kbd>6</kbd> / <kbd>X</kbd></td><td>Choose weapon / EMP blast</td></tr>
+        <tr><td><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>Strike / guard shield / dodge dash</td></tr>
+        <tr><td><kbd>Q</kbd> / <kbd>E</kbd> or double-tap <kbd>A</kbd>/<kbd>D</kbd></td><td>Barrel roll</td></tr>
+        <tr><td><kbd>U</kbd> / <kbd>V</kbd></td><td>Loop-the-loop / backflip trick</td></tr>
+        <tr><td><kbd>Tab</kbd> hold</td><td>Focus — slow time, mark the nearest drone</td></tr>
+        <tr><td><kbd>Y</kbd> / <kbd>Enter</kbd></td><td>Next suit in hangar / launch</td></tr>
+        <tr><td><kbd>G</kbd> / <kbd>7</kbd> / <kbd>Home</kbd></td><td>Northstar Pier / above the clouds / return to tower</td></tr>
+        <tr><td><kbd>H</kbd> / <kbd>Esc</kbd> / <kbd>P</kbd></td><td>This manual / pause / resume</td></tr>
+        <tr><td><kbd>R</kbd></td><td>Restart the encounter</td></tr>
+      </table>
+      <p class="dim">Touch controls appear on supported phones: left thumb to move, drag on the right to steer.</p>
+    </div>
+    <div id="tabTricks" class="tabPage hidden">
+      <table class="ctlTable">
+        <tr><td>Thread the gold rings</td><td>Follow the objective marker. Each ring refills thruster energy.</td></tr>
+        <tr><td><kbd>U</kbd> Loop</td><td>Loop-the-loop in mid-air for style points.</td></tr>
+        <tr><td><kbd>V</kbd> Flip</td><td>Backflip trick — Limbs out, glory in.</td></tr>
+        <tr><td><kbd>Q</kbd>/<kbd>E</kbd> Barrel roll</td><td>Roll sideways and shrug off incoming fire while it plays.</td></tr>
+        <tr><td>Chest beam <kbd>RMB</kbd></td><td>Hold for sustained devastation. Watch the energy meter.</td></tr>
+        <tr><td>EMP <kbd>X</kbd> / slot 4</td><td>Shockwave that stuns every drone in range.</td></tr>
+        <tr><td>Guard <kbd>K</kbd></td><td>Hold to raise a repulsor shield. Drains energy, blocks bolts.</td></tr>
+        <tr><td>Invasion relays</td><td>Destroy the drones, clear the rings, then dive through the sky rift.</td></tr>
+        <tr><td>Land anywhere</td><td>Touch down on rooftops, the bridge, or the moving harbor boat.</td></tr>
+      </table>
+    </div>
+    <div id="tabSystem" class="tabPage hidden">
+      <h3>Credits</h3>
+      <p><b>IRON MAN: STEEL SKIES</b> — a fan-made browser flight tribute.<br>
+      Presented by <b>SEA PRESENTS</b>. Built in HTML, CSS and JavaScript with Three.js (MIT &copy; Three.js Authors, see <span class="mono">vendor/THREE-LICENSE.txt</span>).</p>
+      <p class="dim">Flight feel and HUD structure are inspired by the open flight sandbox AEGIS by Mnilax — all code, art and text in this project are original to SEA Presents. Not affiliated with Marvel.</p>
+      <h3>Session</h3>
+      <p class="dim">Settings and lifetime statistics are saved on this device only. No account, no tracking.</p>
+      <button id="btnResetStats2" class="menuBtn">Reset saved statistics</button>
+    </div>
+    <div class="menuFooter">IRON MAN: STEEL SKIES &middot; SEA PRESENTS &copy; 2026</div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settingsOverlay" class="overlay hidden">
+  <div class="panel widePanel scrollPanel">
+    <div class="panelHead"><div><div class="presentsMini left">SEA PRESENTS</div><h2>Settings</h2></div><button class="closeBtn" data-close="settingsOverlay">&times;</button></div>
+    <h3>Quality</h3>
+    <div class="setRow"><label>Quality preset</label>
+      <select id="setQuality"><option value="compact">Compact</option><option value="balanced" selected>Balanced</option><option value="high">High</option><option value="ultra">Ultra</option></select></div>
+    <div class="setRow rangeRow"><label>Render scale</label><input type="range" id="setRenderScale" min="50" max="100" value="100"><b id="valRenderScale">100%</b></div>
+    <div class="checkGrid">
+      <label><input type="checkbox" id="setShadows" checked> Shadows</label>
+      <label><input type="checkbox" id="setAA" checked> Anti-aliasing</label>
+      <label><input type="checkbox" id="setReflections" checked> Reflections</label>
+      <label><input type="checkbox" id="setContact" checked> Contact shadows</label>
+      <label><input type="checkbox" id="setBloom" checked> Bloom glow</label>
+      <label><input type="checkbox" id="setFps" checked> FPS counter</label>
+      <label><input type="checkbox" id="setAdaptive" checked> Adaptive resolution <small>Lower render scale during sustained frame drops.</small></label>
+    </div>
+    <div class="setRow"><label>Cloud detail</label>
+      <select id="setClouds"><option value="sparse">Sparse</option><option value="normal" selected>Normal</option><option value="dense">Dense</option></select></div>
+    <h3>Audio</h3>
+    <div class="setRow rangeRow"><label>Master volume <small>All in-game audio</small></label><input type="range" id="setVolMaster" min="0" max="100" value="100"><b>100%</b></div>
+    <div class="setRow rangeRow"><label>Ambience <small>Wind, water and rides</small></label><input type="range" id="setVolAmbience" min="0" max="100" value="100"><b>100%</b></div>
+    <div class="setRow rangeRow"><label>Flight <small>Turbines, boost and tricks</small></label><input type="range" id="setVolFlight" min="0" max="100" value="100"><b>100%</b></div>
+    <div class="setRow rangeRow"><label>Effects <small>Attacks, debris and impacts</small></label><input type="range" id="setVolEffects" min="0" max="100" value="100"><b>100%</b></div>
+    <div class="setRow rangeRow"><label>Interface <small>Menus and suit assembly</small></label><input type="range" id="setVolInterface" min="0" max="100" value="100"><b>100%</b></div>
+    <div class="checkGrid"><label><input type="checkbox" id="setMute"> Mute all <small>Keep your individual levels.</small></label></div>
+    <h3>Controller &amp; mouse</h3>
+    <div class="checkGrid"><label><input type="checkbox" id="setInvertY"> Invert look Y</label></div>
+    <div class="setRow rangeRow"><label>Look sensitivity <small>Mouse &amp; right stick</small></label><input type="range" id="setSensitivity" min="40" max="200" value="100"><b>100%</b></div>
+    <div class="setRow rangeRow"><label>Stick dead zone <small>Increase if the camera drifts</small></label><input type="range" id="setDeadzone" min="0" max="40" value="16"><b>16%</b></div>
+    <h3>Button guide <small class="dim">Press a button to connect a gamepad</small></h3>
+    <table class="ctlTable compact">
+      <tr><td>Left stick</td><td>Move / steer</td></tr>
+      <tr><td>Right stick</td><td>Aim camera</td></tr>
+      <tr><td>A / B</td><td>Lift off, climb / descend and land</td></tr>
+      <tr><td>RT / LT</td><td>Palm fire / chest beam (hold)</td></tr>
+      <tr><td>RB / LB</td><td>Boost (hold) / guard (hold)</td></tr>
+      <tr><td>X / Y</td><td>EMP blast / dodge</td></tr>
+      <tr><td>Menu / View</td><td>Pause / flight manual</td></tr>
+    </table>
+    <p class="savedNote">Saved on this device &middot; SEA PRESENTS</p>
+    <div class="menuFooter">IRON MAN: STEEL SKIES &middot; SEA PRESENTS</div>
+  </div>
+</div>
+
+<!-- STATISTICS -->
+<div id="statsOverlay" class="overlay hidden">
+  <div class="panel widePanel scrollPanel">
+    <div class="panelHead"><div><div class="presentsMini left">SEA PRESENTS</div><h2>Statistics</h2></div><button class="closeBtn" data-close="statsOverlay">&times;</button></div>
+    <h3>Flight distance</h3><div class="bigStat"><b id="statFlightKm">0.000</b><small> km</small></div>
+    <h3>Running distance</h3><div class="bigStat"><b id="statRunKm">0.000</b><small> km</small></div>
+    <div class="cols2">
+      <div><h3>Pilot</h3>
+        <table class="statTable">
+          <tr><td>Top flight speed</td><td><b id="statTopSpeed">0</b> km/h</td></tr>
+          <tr><td>Peak altitude</td><td><b id="statPeakAlt">0</b> m</td></tr>
+          <tr><td>Longest flight</td><td><b id="statLongest">0.000</b> km</td></tr>
+          <tr><td>Rings cleared</td><td><b id="statRings">0</b></td></tr>
+          <tr><td>Best score (run)</td><td><b id="statBestScore">0</b></td></tr>
+          <tr><td>Time played</td><td><b id="statTime">00:00:00</b></td></tr>
+        </table></div>
+      <div><h3>City damage</h3>
+        <table class="statTable">
+          <tr><td>Damaged area</td><td><b id="statDamageArea">0</b> m&sup2;</td></tr>
+          <tr><td>Structural collapses</td><td><b id="statCollapses">0</b></td></tr>
+          <tr><td>Cars damaged</td><td><b id="statCars">0</b></td></tr>
+          <tr><td>Streetlights down</td><td><b id="statLights">0</b></td></tr>
+        </table>
+        <h3>Patrol</h3>
+        <table class="statTable">
+          <tr><td>Enemies defeated</td><td><b id="statEnemies">0</b></td></tr>
+          <tr><td>Incidents resolved</td><td><b id="statIncidents">0</b></td></tr>
+        </table></div>
+    </div>
+    <p class="dim">Area includes damaged bridge decks and estimated floor space lost.</p>
+    <button id="btnResetStats" class="menuBtn">Reset saved statistics</button>
+    <div class="menuFooter">IRON MAN: STEEL SKIES &middot; SEA PRESENTS</div>
+  </div>
+</div>
+
+<!-- TRAILER -->
+<div id="trailerBar" class="hidden"><div class="letterbox top"></div><div class="letterbox bottom"></div>
+  <div id="trailerCaption">SEA PRESENTS</div>
+  <button id="btnSkipTrailer">Skip trailer &times;</button>
+</div>
+
+<!-- persistent footer -->
+<footer id="siteFooter">
+  <span class="footPresents">SEA PRESENTS</span>
+  <span class="footMid">IRON MAN: STEEL SKIES &mdash; a fan-made flight tribute &middot; Not affiliated with Marvel</span>
+  <span class="footCopy">&copy; 2026 SEA PRESENTS</span>
+</footer>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>

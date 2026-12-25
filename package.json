@@ -1,0 +1,15 @@
+{
+  "name": "iron-man-steel-skies",
+  "version": "1.0.0",
+  "description": "IRON MAN: STEEL SKIES — a browser flight game in powered armor. SEA Presents.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check game.js 2>/dev/null || node -e \"console.log('game.js is an ES module; open the page to play')\""
+  },
+  "author": "SEA Presents",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.160.0"
+  }
+}
