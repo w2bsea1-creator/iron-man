@@ -62,3 +62,4 @@ body[data-mode=pause] #settingsOpen{display:none}
 @media(max-width:580px){#menu #settingsOpen,#menu #pauseSettings{width:31px}}
 @media(max-width:460px){#menu .brand span{display:none}}
 @media(max-height:570px){.s-top{padding:7px 0}.s-bottom{padding:6px 0}#settings32 .s-tabs button{min-height:34px}.s-top h2{font-size:23px}#settings32 #s-done{height:36px}}
+#menu .brand .seaLogo{width:68px;height:auto;flex:none}
