@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/AEGIS.html"
+    },
+    {
+      "source": "/lab",
+      "destination": "/Motion%20Lab.html"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="wordmark" viewBox="0 0 430 118" fill="none" stroke="none" role="img" aria-label="IRON MAN">
+  <title>IRON MAN</title>
+  <defs>
+    <linearGradient id="titanium" x1="0" x2=".065" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".44" stop-color="#edf6ff"/><stop offset=".45" stop-color="#d5e4f0"/><stop offset="1" stop-color="#96b2ca"/></linearGradient>
+    <linearGradient id="amber" x1="0" x2=".07" y1="0" y2="1"><stop stop-color="#ffe29a"/><stop offset=".44" stop-color="#ffc559"/><stop offset=".45" stop-color="#ffb538"/><stop offset="1" stop-color="#f18622"/></linearGradient>
+  </defs>
+  <g transform="translate(14 4) skewX(-7)">
+    <text x="0" y="92" font-family="Display, Impact, 'Arial Narrow', sans-serif" font-size="104" font-weight="800" textLength="400" lengthAdjust="spacingAndGlyphs"><tspan fill="url(#amber)">I</tspan><tspan fill="url(#titanium)">RON MAN</tspan></text>
+  </g>
+</svg>
