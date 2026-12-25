@@ -1,27 +1,21 @@
 // Bootstrap with Node built-ins only. Use an explicit allowlist so local config,
 // Blender backups and changes outside the starter never follow a new game.
-import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const skill = '.agents/skills/aegis-dev'
 const read = file => readFileSync(join(root, file))
 const json = file => JSON.parse(read(file))
 const encode = value => JSON.stringify(value, null, 2) + '\n'
 
-function skillFiles() {
-  return new Map(['SKILL.md', 'agents/openai.yaml'].map(file => [file, read(skill + '/' + file)]))
-}
-
 function starterFiles() {
   const files = new Map()
-  for (const [file, data] of skillFiles()) files.set(skill + '/' + file, data)
   for (const file of ['index.html', 'style.css', 'game.js', 'course.js', 'README.md',
                        'build.mjs', 'serve.mjs', 'test.mjs', 'browser.mjs']) {
     files.set(file, read('examples/sky-relay/' + file))
   }
-  files.set('AGENTS.md', read('examples/sky-relay/agent-notes.md'))
+  files.set('NOTES.md', read('examples/sky-relay/notes.md'))
   files.set('.gitignore', 'node_modules/\ndist/\nartifacts/\n.env*\n.npmrc\n*.log\n')
   for (const file of ['LICENSE', 'scripts/embed19.mjs', 'src/textures/clouds.jpg']) {
     files.set(file, read(file))
@@ -88,20 +82,11 @@ function writeNew(base, files) {
 }
 
 function main([command, dest, ...extra]) {
-  if (!['create-game', 'install-skill'].includes(command) || !dest || dest.startsWith('-') || extra.length) {
-    throw Error('Usage: npm run create-game -- ../new-game  OR  npm run install-skill -- ../existing-project')
+  if (command !== 'create-game' || !dest || dest.startsWith('-') || extra.length) {
+    throw Error('Usage: npm run create-game -- ../new-game')
   }
-  const target = resolve(dest)
-  if (command === 'install-skill') {
-    if (!statSync(target).isDirectory()) throw Error('Choose an existing project directory')
-    const files = skillFiles()
-    files.set('LICENSE', read('LICENSE'))
-    writeNew(join(target, skill), files)
-    console.log('Open the target project and request $aegis-dev.')
-  } else {
-    writeNew(target, starterFiles())
-    console.log('In the new directory, run npm run setup, then npm start.')
-  }
+  writeNew(resolve(dest), starterFiles())
+  console.log('In the new directory, run npm run setup, then npm start.')
 }
 
 try {

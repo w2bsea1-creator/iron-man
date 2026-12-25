@@ -9,7 +9,6 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const tmp = mkdtempSync(join(tmpdir(), 'aegis-kit-'))
 const game = join(tmp, 'my game')
-const skill = '.agents/skills/aegis-dev'
 const script = join(root, 'scripts/kit.mjs')
 const read = file => readFileSync(file, 'utf8')
 function run(cwd, args, refuse = false) {
@@ -25,18 +24,9 @@ function run(cwd, args, refuse = false) {
 }
 
 try {
-  run(root, [script, 'install-skill', tmp])
-  for (const file of ['SKILL.md', 'agents/openai.yaml']) {
-    assert.equal(read(join(tmp, skill, file)), read(join(root, skill, file)))
-  }
-  writeFileSync(join(tmp, skill, 'SKILL.md'), 'custom skill')
-  run(root, [script, 'install-skill', tmp], true)
-  assert.equal(read(join(tmp, skill, 'SKILL.md')), 'custom skill')
-
   run(root, [script, 'create-game', game])
   assert.equal(read(join(game, 'LICENSE')), read(join(root, 'LICENSE')))
-  assert.equal(read(join(game, skill, 'SKILL.md')), read(join(root, skill, 'SKILL.md')))
-  assert.equal(read(join(game, 'AGENTS.md')), read(join(root, 'examples/sky-relay/agent-notes.md')))
+  assert.equal(read(join(game, 'NOTES.md')), read(join(root, 'examples/sky-relay/notes.md')))
   assert(!readdirSync(game).some(f => /^\.(?:git$|npmrc|env)|^node_modules$/.test(f)))
 
   // Mirror the installed, locked packages without using npm's network or cache.
@@ -63,7 +53,7 @@ try {
   const bad = spawnSync(process.execPath, ['test.mjs'], {cwd:game, encoding:'utf8'})
   assert.equal(bad.status, 1)
   assert.match(bad.stderr, /Gates must advance/)
-  console.log('Passed kit generation, independent build, skill installation and overwrite guards.')
+  console.log('Passed kit generation, independent build and overwrite guards.')
 } finally {
   rmSync(tmp, {recursive:true, force:true})
 }

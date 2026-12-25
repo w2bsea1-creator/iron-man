@@ -39,7 +39,7 @@ From the repository root, install with `npm ci --ignore-scripts`. No deploy acco
 | Command | What it exercises |
 |---|---|
 | `npm run setup` | Clean dependency install, production build and verification |
-| `npm run test:kit` | Generate an isolated game, validate the skill copy, build with the locked dependencies and test overwrite protection |
+| `npm run test:kit` | Generate an isolated game, build with the locked dependencies and test overwrite protection |
 | `npm run test:kit -- --browser` | Also fly the starter offline, finish the route, restart and test drag steering |
 | `npm run build` | Production game and Motion Lab |
 | `npm run check` | Model hashes, bundled credits, dependency sources and basic tracked-file checks |

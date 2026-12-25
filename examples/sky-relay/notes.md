@@ -4,6 +4,6 @@ This is a standalone Three.js game derived from AEGIS. Use Node.js 24 with npm. 
 
 - Start with `course.js` for speed, suit and gate positions. Keep distances positive and increasing. See `game.js` for the coordinate limits, flight loop, score and input.
 - Edit the HTML and CSS templates here. `build.mjs` embeds code, sky, models and notices. Preserve the injection markers and edit the source rather than the generated page.
-- Keep shared geometry and pivot names intact. Model hashes live in `models/manifest.json`. Read `.agents/skills/aegis-dev/SKILL.md` for the rig workflow.
+- Keep shared geometry and pivot names intact. Model hashes live in `models/manifest.json`.
 - After edits run `npm run build` and `npm test`. Use `npm run test:browser` with local Chromium to check steering, scoring, finish and replay from the offline file. Avoid shipping debug controls.
 - Preserve LICENSE, third-party notices and both visible AEGIS credit links. Identify your changes when distributing the game.

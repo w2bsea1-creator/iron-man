@@ -20,6 +20,8 @@ https://github.com/Mnilax/aegis · https://x.com/mnilax
   included in this repository because of size. Every other tracked upstream
   file is included, and the game build does not need the `.blend` scenes —
   they remain available in the upstream repository linked above.
+- Removed unrelated starter documentation files from the upstream tree;
+  they are not needed to build or play the game.
 - This replaces an earlier homemade browser clone that briefly lived on
   this branch (it remains in git history).
 
@@ -58,7 +60,6 @@ The upstream README follows below.
 <p align="center">
   <a href="https://aegis.mnimiy.com"><strong>Play AEGIS ↗</strong></a> &nbsp; · &nbsp;
   <a href="#run-it-locally">Quick start</a> &nbsp; · &nbsp;
-  <a href="#build-with-an-agent">Agent quick start</a> &nbsp; · &nbsp;
   <a href="#flight-math">Flight math</a> &nbsp; · &nbsp;
   <a href="#development-guide">Development</a> &nbsp; · &nbsp;
   <a href="src/">Source code</a> &nbsp; · &nbsp;
@@ -106,14 +107,6 @@ Open [the game](http://127.0.0.1:4173/) or [Motion Lab](http://127.0.0.1:4173/la
 
 Touch controls appear on supported phones. Use the left thumb to move and swipe on the right to steer.
 
-## Build with an agent
-
-Use [AGENTS.md](AGENTS.md) with any coding assistant. Codex users can open this checkout and invoke [`$aegis-dev`](.agents/skills/aegis-dev/SKILL.md) from the project. The skill and the game sources live together. No global installation is required.
-
-**Copy this into a coding agent to start a new game**
-
-> Clone https://github.com/Mnilax/aegis with Git into a fresh folder. Read AGENTS.md and .agents/skills/aegis-dev/SKILL.md. Generate a separate Sky Relay project in a new sibling folder. Make the course easier by slowing the pilot and widening the gates. Build it, test it offline, and give me the playable file and the changed files. Keep it local.
-
 ### Make your own game
 
 [![Sky Relay, a standalone flight course built with the AEGIS pilot](docs/media/sky-relay.jpg)](examples/sky-relay/)
@@ -135,9 +128,8 @@ Open [Sky Relay](http://127.0.0.1:4174/) or `dist/index.html`. Edit [course.js](
 
 | Goal | Start here |
 |---|---|
-| Keep the full city, destruction and traffic | Use the [full setup](#run-it-locally) in your own checkout. Ask your agent to trace one change from the [module map](docs/ENGINE.md) to a test. |
+| Keep the full city, destruction and traffic | Use the [full setup](#run-it-locally) in your own checkout. Trace one change from the [module map](docs/ENGINE.md) to a test. |
 | Reuse the pilot or a building | Browse the [Blender sources and GLBs](models/). Read [how the game assembles meshes, pivots and motion](docs/DECISIONS.md) before changing an export. |
-| Bring the skill to an existing project | From the AEGIS root run `npm run install-skill -- ../existing-project`. This adds only `.agents/skills/aegis-dev/` there and refuses to replace an existing skill. |
 
 Keep the [license and credit links](CREDITS.md) with your work. The generated game includes both.
 
