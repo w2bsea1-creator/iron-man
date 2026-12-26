@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05080f">
+<title>IRON MAN: STEEL SKIES — Play</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iIzBjMTYyNDIvPjxwYXRoIGZpbGw9IiNmZmMwNTEiIGQ9Im0xMiAyIDQuNSA1LjIgTDEyIDEyIDcuNSA3LjJaTTEgNmw1IDEgNiA4IDYtOCA1LTEgLTIgNC0yIC40LTctMTAtNy0xMC0yLS40WiIvPjwvc3ZnPg==">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    background:#04070d;color:#dceeff;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .bg{position:fixed;inset:0;z-index:0;
+    background:
+      radial-gradient(1100px 520px at 50% -10%, rgba(64,160,255,.22), transparent 62%),
+      radial-gradient(900px 480px at 50% 112%, rgba(255,170,60,.16), transparent 60%),
+      radial-gradient(600px 600px at 82% 18%, rgba(0,210,255,.08), transparent 60%),
+      linear-gradient(180deg,#060b14 0%,#04070d 45%,#02040a 100%);
+  }
+  .stars{position:fixed;inset:0;z-index:0;opacity:.55;
+    background-image:
+      radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 1.6px),
+      radial-gradient(circle,rgba(170,220,255,.7) 1px,transparent 1.6px);
+    background-size:150px 150px,230px 230px;
+    background-position:12px 30px,90px 140px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 62%);
+            mask-image:linear-gradient(180deg,#000 0%,transparent 62%);
+  }
+  .gridfloor{position:fixed;left:-25%;right:-25%;bottom:-6%;height:44vh;z-index:0;opacity:.34;
+    background:
+      repeating-linear-gradient(90deg, rgba(110,200,255,.20) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(0deg, rgba(110,200,255,.20) 0 1px, transparent 1px 40px);
+    transform:perspective(620px) rotateX(63deg);
+    transform-origin:50% 100%;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 42%);
+            mask-image:linear-gradient(180deg,transparent 0%,#000 42%);
+  }
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(0,0,0,.55) 100%);}
+  .wrap{position:relative;z-index:2;text-align:center;padding:24px 18px 34px;max-width:920px;width:100%}
+  .presents{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:20px}
+  .presents::before,.presents::after{content:"";height:1px;width:min(120px,22vw);
+    background:linear-gradient(90deg,transparent,rgba(255,193,81,.75),transparent)}
+  .presents span{color:#ffc151;font-weight:700;font-size:13px;letter-spacing:.52em;text-indent:.52em;white-space:nowrap}
+  .logo{width:min(760px,92vw);height:auto;display:block;margin:0 auto;
+    filter:drop-shadow(0 6px 26px rgba(0,180,255,.18)) drop-shadow(0 10px 44px rgba(255,160,40,.10));}
+  .spin{transform-origin:450px 76px;animation:spin 48s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .core{animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.92}50%{opacity:1}}
+  .sub{margin-top:22px;color:#9db8cf;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+  .sub b{color:#dceeff;font-weight:600}
+  .play{display:inline-flex;align-items:center;gap:14px;margin-top:30px;
+    padding:18px 64px 18px 52px;border-radius:16px;text-decoration:none;
+    font-size:26px;font-weight:800;letter-spacing:.34em;text-indent:.1em;color:#131a29;
+    background:linear-gradient(180deg,#ffe29a 0%,#ffc559 46%,#ff9e2c 54%,#f18622 100%);
+    border:1px solid #ffe9bb;
+    box-shadow:0 0 0 1px rgba(255,190,80,.35),0 12px 42px rgba(255,150,30,.35),inset 0 1px 0 rgba(255,255,255,.65);
+    animation:playpulse 1.9s ease-in-out infinite;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .play svg{flex:none}
+  .play:hover,.play:focus-visible{transform:translateY(-2px) scale(1.03);
+    box-shadow:0 0 0 1px rgba(255,210,120,.6),0 18px 54px rgba(255,150,30,.55),inset 0 1px 0 rgba(255,255,255,.7);
+    outline:none}
+  .play:active{transform:translateY(0) scale(.99)}
+  @keyframes playpulse{
+    0%,100%{box-shadow:0 0 0 1px rgba(255,190,80,.35),0 12px 42px rgba(255,150,30,.35),inset 0 1px 0 rgba(255,255,255,.65)}
+    50%{box-shadow:0 0 0 6px rgba(255,190,80,.14),0 12px 58px rgba(255,150,30,.55),inset 0 1px 0 rgba(255,255,255,.65)}
+  }
+  .hint{margin-top:20px;color:#7e97ad;font-size:13px;letter-spacing:.1em}
+  .hint kbd{border:1px solid rgba(160,200,240,.35);border-bottom-width:2px;border-radius:5px;
+    padding:1px 6px;font-size:11px;color:#cfe8ff;background:rgba(20,40,66,.5)}
+  .foot{position:fixed;left:0;right:0;bottom:12px;z-index:2;text-align:center;
+    color:rgba(160,190,220,.5);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+  @media (max-width:560px){
+    .play{font-size:22px;padding:16px 48px 16px 40px}
+    .presents span{font-size:11px}
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="stars"></div>
+  <div class="gridfloor"></div>
+  <div class="vignette"></div>
+
+  <main class="wrap">
+    <div class="presents"><span>SEA PRESENTS</span></div>
+
+    <svg class="logo" viewBox="0 0 900 330" role="img" aria-label="IRON MAN: STEEL SKIES game logo">
+      <title>IRON MAN: STEEL SKIES</title>
+      <defs>
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".44" stop-color="#edf6ff"/>
+          <stop offset=".45" stop-color="#cfdff0"/>
+          <stop offset="1" stop-color="#8fb0cc"/>
+        </linearGradient>
+        <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe29a"/>
+          <stop offset=".44" stop-color="#ffc559"/>
+          <stop offset=".45" stop-color="#ffb538"/>
+          <stop offset="1" stop-color="#f18622"/>
+        </linearGradient>
+        <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8fe3ff"/>
+          <stop offset=".5" stop-color="#2ea8e8"/>
+          <stop offset="1" stop-color="#ffb03a"/>
+        </linearGradient>
+        <radialGradient id="core" cx=".5" cy=".42" r=".65">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".45" stop-color="#c9f2ff"/>
+          <stop offset=".8" stop-color="#4fc3ff"/>
+          <stop offset="1" stop-color="#1b7fd4"/>
+        </radialGradient>
+        <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffb03a" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#ffb03a"/>
+          <stop offset="1" stop-color="#8fe3ff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- reactor emblem -->
+      <g class="core">
+        <circle cx="450" cy="76" r="66" fill="none" stroke="rgba(120,210,255,.28)" stroke-width="1.5"/>
+        <circle class="spin" cx="450" cy="76" r="58" fill="none" stroke="url(#ring)" stroke-width="11" stroke-dasharray="16 11"/>
+        <circle cx="450" cy="76" r="47" fill="none" stroke="rgba(150,225,255,.55)" stroke-width="2"/>
+        <circle cx="450" cy="76" r="31" fill="url(#core)"/>
+        <polygon points="450,60 465,87 435,87" fill="rgba(255,255,255,.16)" stroke="#07304a" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+
+      <!-- wordmark -->
+      <text transform="translate(450 234) skewX(-6)" text-anchor="middle"
+            font-family="Impact,'Arial Narrow Bold','Barlow Condensed',sans-serif"
+            font-size="132" font-weight="800" letter-spacing="5"
+            fill="url(#metal)" stroke="#0a1120" stroke-width="2.5"><tspan fill="url(#amber)">I</tspan><tspan>RON MAN</tspan></text>
+
+      <rect x="150" y="256" width="600" height="3" fill="url(#rule)"/>
+
+      <!-- subtitle wings -->
+      <polygon points="138,288 202,288 186,303 138,303" fill="url(#amber)" opacity=".95"/>
+      <polygon points="762,288 698,288 714,303 762,303" fill="url(#amber)" opacity=".95"/>
+      <text x="450" y="303" text-anchor="middle"
+            font-family="Oxanium,'Segoe UI',system-ui,sans-serif"
+            font-size="33" font-weight="600" letter-spacing="17"
+            fill="#9fd8ff">STEEL SKIES</text>
+    </svg>
+
+    <p class="sub">Armor up and take flight over a living city<br><b>27 armors &middot; destructible blocks &middot; invasion campaign</b></p>
+
+    <a class="play" href="/play" aria-label="Play IRON MAN: STEEL SKIES">
+      <svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2 L18 11 L3 20 Z" fill="currentColor"/></svg>
+      PLAY
+    </a>
+
+    <p class="hint">Press <kbd>Enter</kbd> or click Play &middot; keyboard, mouse &amp; controller supported</p>
+  </main>
+
+  <p class="foot">Iron Man: Steel Skies &middot; Sea Presents edition</p>
+
+  <script>
+    addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.href = '/play'; }
+    });
+  </script>
+</body>
+</html>
