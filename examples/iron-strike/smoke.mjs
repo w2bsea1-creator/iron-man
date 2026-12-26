@@ -288,6 +288,17 @@ documentMock.getElementById('resume').dispatch('click')
 step(5)
 assert.equal(documentMock.body.dataset.screen, 'play', 'resume returns to the game')
 
+// Death and redeploy go through the results screen.
+live.damagePlayer(500, { x: 0, y: 1, z: 0 })
+step(120)
+assert.equal(documentMock.body.dataset.screen, 'dead', 'the death screen appears')
+assert.equal(String(documentMock.getElementById('rwave').textContent), String(live.wave))
+documentMock.getElementById('redeploy').dispatch('click')
+step(20)
+assert.equal(documentMock.body.dataset.screen, 'play', 'redeploy starts a fresh run')
+assert.equal(live.wave, 1)
+assert.ok(live.alive)
+
 console.error = originalError
 assert.deepEqual(errors, [], 'no console errors or warnings from the game')
 
