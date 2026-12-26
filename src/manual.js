@@ -86,7 +86,7 @@ export function makeManual({mode,pause,play,click,alive}){
    if(!i){choose(selected);return}
    by('plot').replaceChildren()
    ref.innerHTML=pages[i].map(([label,...rows])=>'<section><h3>'+label+'</h3>'+rows.map(([code,text])=>'<div><kbd>'+code+'</kbd><span>'+text+'</span></div>').join('')+'</section>').join('')
-   if(i===3)ref.insertAdjacentHTML('beforeend','<section class="projectCredits"><h3>Credits</h3><span>AEGIS by Mnilax &nbsp; <a href="https://github.com/Mnilax/aegis" rel="noopener noreferrer" target="_blank">github.com/Mnilax/aegis</a> &nbsp; <a href="https://x.com/mnilax" rel="noopener noreferrer" target="_blank">x.com/mnilax</a></span><span>SEA PRESENTS edition — IRON MAN splash wordmark, HUD branding and hosted-server binding added by SEA Presents; all game content is by Mnilax.</span></section>')
+   if(i===3)ref.insertAdjacentHTML('beforeend','<section class="projectCredits"><h3>Credits</h3><span>AEGIS by Mnilax &nbsp; <a href="https://github.com/Mnilax/aegis" rel="noopener noreferrer" target="_blank">github.com/Mnilax/aegis</a> &nbsp; <a href="https://x.com/mnilax" rel="noopener noreferrer" target="_blank">x.com/mnilax</a></span><span>SEA PRESENTS edition — IRON MAN splash wordmark, HUD branding, Arc Coin suit unlocks and hosted-server binding added by SEA Presents; all game content is by Mnilax.</span></section>')
    ref.scrollTop=0
  }
  function hide(){

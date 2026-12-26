@@ -19,6 +19,9 @@ https://github.com/Mnilax/aegis · https://x.com/mnilax
 - The site entry page (`landing.html`, copied to `dist/index.html` by the
   build; served at `/` locally and on Vercel via `vercel.json`) shows the
   game logo with a **PLAY** button; Play opens the game at `/play`.
+- Arc Coins economy (`src/coins.js`): patrol suits unlock with coins earned
+  from incidents, enemy defeats and completed flight tricks. The first
+  suit stays free; locked suits can be previewed but not launched.
 - The splash/menu wordmark now reads **IRON MAN** and the header mark is a
   SEA logo (`src/aegis.svg`, `src/index.html`). The AEGIS by Mnilax credit,
   license and in-game Credits are unchanged.

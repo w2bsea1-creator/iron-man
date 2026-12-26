@@ -26,6 +26,7 @@ import {makeRain} from './street.js'
 import {aftermath} from './aftermath.js'
 
 import {createStats} from './stats.js'
+import {createCoins} from './coins.js'
 import {flightMoves} from './stunts.js'
 import {maneuvers} from './aero.js'
 import {assemblyDuration,latches} from './assembly.js'
@@ -125,6 +126,7 @@ async function launch(){
     if(document.pointerLockElement===canvas)document.exitPointerLock()
   }})
  const stats=createStats({pos,vel,city,actions,blocks,enabled:!stepping,click:()=>sound.click()})
+ const coins=createCoins({onChange:n=>{const el=by('coinCount');if(el)el.textContent=n.toLocaleString('en-US')},onPopup:n=>{const pop=by('coinPop');if(!pop)return;pop.textContent='+'+n;pop.classList.remove('show');void pop.offsetWidth;pop.classList.add('show')}})
  const acro=flightMoves(sound)
  let boostLift=0,flightAngle=0,roofTone=0
  function overview(on){
@@ -191,6 +193,11 @@ async function launch(){
  const direction=(a,b)=>new V(-Math.sin(a)*Math.cos(b),Math.sin(b),-Math.cos(a)*Math.cos(b))
  function eye(){return pos.clone().addScaledVector(up,1.03)}
  function notify(text,seconds=2){by('status').textContent=text;notice=seconds}
+ function updateSuitLock(){
+   const price=coins.priceOf(kit.title),locked=price>0&&!coins.owns(kit.title),btn=by('suitLock')
+   if(btn){btn.hidden=!locked;if(locked)by('suitLockText').textContent='Unlock '+kit.title+' · '+price+' AC'}
+   const count=by('coinCount');if(count)count.textContent=coins.balance().toLocaleString('en-US')
+ }
  function setSuit(n,init=false){
    if(mode!=='home')return
    lockSuit()
@@ -211,6 +218,7 @@ async function launch(){
      detail.querySelector('dt').textContent=kit.spec
      detail.querySelector('dd').textContent=kit.tip||''
    }
+   updateSuitLock()
  }
  function trace(o,d,max,r=0,terrain=false,body=false,skipInvasion=false){
    let hit=blocks.ray(o,d,max,r)
@@ -370,6 +378,7 @@ async function launch(){
    }
  }
  function play(route=false,renew=false,patrol=false,practice=false,invade=invasion.active){
+   if(!coins.owns(kit.title)){notify(kit.title+" is locked — unlock it in the hangar for "+coins.priceOf(kit.title)+" AC",3);sound.click();return}
    if(mode==='boot')return
    manual.hide()
    sound.init();sound.click()
@@ -499,6 +508,7 @@ async function launch(){
  by('course').onclick=()=>{if(course.active){course.clear();play()}else play(true)}
  by('restart').onclick=()=>play(false,true)
  by('next').onclick=()=>setSuit(suit+1);by('prev').onclick=()=>setSuit(suit-1)
+ by('suitLock').onclick=()=>{const price=coins.priceOf(kit.title);if(!price||coins.owns(kit.title))return;if(coins.unlock(kit.title)){sound.click();notify(kit.title+' unlocked',2.5);updateSuitLock()}else{notify('Need '+(price-coins.balance())+' more Arc Coins for '+kit.title,3);sound.click()}}
  by('hangar').onclick=menu
  function inspect(){
    if(mode!=='home')return
@@ -1355,6 +1365,7 @@ async function launch(){
      crowd.update(dt,pos,land.ground);pier.drawGuests(pos,camera)
      if(blocks.update(dt))view.shadow()
      stats.update(dt,flying,landed,port.carry)
+     coins.update(dt,{patrol:()=>actions.incidents.stats(),collapses:blocks.stats?.collapses||0,trick:acro.name,phase:acro.phase,landed})
      debris.update(dt,camera)
      sound.update(flying,vel.length(),boost,mode==='play',{spill:works30.flood.open?Math.max(0,1-Math.hypot(pos.x-858,pos.z+1116)/260):0,laser:rmb&&suit!==26&&actions.canFire,pulse:lmb&&!rmb&&actions.canFire,flame:actions.state.action==='flame',stride:hero.stridePhase,drift:aero.drift,dive:+diving,roll:aero.roll,turn,grounded:landed,suit,altitude:pos.y,action:actions.state.action,vertical:vel.y,charge:Math.max(deckLoad,Math.min(1,preload/.105)),cover:roofTone,glide:wingCarry,runway:launchAssist&&pressed('ShiftLeft','ShiftRight')&&pressed('KeyW')})
      view.render(time,pos,Math.min(1,vel.length()/110),turn,vel)
