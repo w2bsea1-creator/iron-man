@@ -21,15 +21,24 @@ function decode64(s){
 export async function prepare19(){
   if(!embedded)return
   await Promise.all(Object.keys(embedded).map(async key=>{
-    if(!enabled19(key)||!embedded[key].startsWith('gz:')||loaded.has(key))return
-    const input=new Blob([decode64(embedded[key].slice(3))]).stream()
-    const bytes=await new Response(input.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-    loaded.set(key,parse19(new Uint8Array(bytes)))
+    if(!enabled19(key)||loaded.has(key))return
+    const value=embedded[key]
+    if(value.startsWith('url:')){
+      const priority=['titan','wardrobe','rig23'].includes(key)?'high':'low'
+      const res=await fetch(value.slice(4),{priority})
+      if(!res.ok)throw Error('Asset '+key+' failed with HTTP '+res.status)
+      loaded.set(key,parse19(new Uint8Array(await res.arrayBuffer())))
+    }else if(value.startsWith('gz:')){
+      const input=new Blob([decode64(value.slice(3))]).stream()
+      const bytes=await new Response(input.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+      loaded.set(key,parse19(new Uint8Array(bytes)))
+    }
   }))
 }
 export function model19(key) {
   if (!enabled19(key)) return []
   if (!loaded.has(key)) {
+    if (embedded && embedded[key]?.startsWith('url:')) throw Error('Model '+key+' used before prepare19()')
     const bytes = embedded ? decode64(embedded[key]) : fs.readFileSync(path(key))
     loaded.set(key, parse19(bytes))
   }

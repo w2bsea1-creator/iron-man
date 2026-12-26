@@ -164,6 +164,9 @@
   <p class="foot">Iron Man: Steel Skies &middot; Sea Presents edition</p>
 
   <script>
+    addEventListener('load', function () {
+      setTimeout(function () { try { fetch('/play', { priority: 'low' }).catch(function () {}); } catch (e) {} }, 1200);
+    });
     addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.href = '/play'; }
     });
