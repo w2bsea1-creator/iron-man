@@ -2,7 +2,8 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 
 const pages = new Map([
-  ['/', 'AEGIS.html'],
+  ['/', 'index.html'],
+  ['/play', 'AEGIS.html'],
   ['/AEGIS.html', 'AEGIS.html'],
   ['/lab', 'Motion Lab.html'],
   ['/Motion%20Lab.html', 'Motion Lab.html']

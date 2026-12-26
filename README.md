@@ -16,6 +16,9 @@ https://github.com/Mnilax/aegis · https://x.com/mnilax
   `CREDITS.md` and this README, as the license requires.
 - The first/default suit's display name reads **IRONMAN** in the HUD
   (`src/suits.js`).
+- The site entry page (`landing.html`, copied to `dist/index.html` by the
+  build; served at `/` locally and on Vercel via `vercel.json`) shows the
+  game logo with a **PLAY** button; Play opens the game at `/play`.
 - The splash/menu wordmark now reads **IRON MAN** and the header mark is a
   SEA logo (`src/aegis.svg`, `src/index.html`). The AEGIS by Mnilax credit,
   license and in-game Credits are unchanged.

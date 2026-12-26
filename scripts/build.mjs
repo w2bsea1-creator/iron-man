@@ -1,7 +1,7 @@
 import { embedFonts, fontLicense } from './fonts.mjs'
 import { embed19 } from './embed19.mjs'
 import { build } from 'esbuild'
-import { readFileSync as read, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync as read, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 const absWorkingDir=fileURLToPath(new URL('../',import.meta.url))
 process.chdir(absWorkingDir)
@@ -23,4 +23,5 @@ if(!test){
  const lab=await build({absWorkingDir,entryPoints:['src/lab.js'],bundle:true,format:'iife',platform:'browser',target:'es2022',legalComments:'inline',write:false,minify:true,define:embed19(['titan','wardrobe','rig23'],true)})
  const page=template('src/lab.html').replace('/*STYLE*/',()=>embedFonts(read('src/lab.css','utf8'))).replace('//!LAB',()=>lab.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')).replace('SKY_TEXTURE',()=>asset('clouds'))
  writeFileSync('dist/Motion Lab.html',page+'\n<!--\n'+license+'\n-->\n')
+ if(existsSync('landing.html')){copyFileSync('landing.html','dist/index.html');console.log('dist/index.html (landing)')}
 }
