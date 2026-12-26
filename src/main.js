@@ -196,6 +196,7 @@ async function launch(){
  function updateSuitLock(){
    const price=coins.priceOf(kit.title),locked=price>0&&!coins.owns(kit.title),btn=by('suitLock')
    if(btn){btn.hidden=!locked;if(locked)by('suitLockText').textContent='Unlock '+kit.title+' · '+price+' AC'}
+   const picker=btn?.closest('.picker');if(picker)picker.classList.toggle('locked',locked)
    const count=by('coinCount');if(count)count.textContent=coins.balance().toLocaleString('en-US')
  }
  function setSuit(n,init=false){
