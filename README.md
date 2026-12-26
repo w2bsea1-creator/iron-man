@@ -30,6 +30,10 @@ https://github.com/Mnilax/aegis · https://x.com/mnilax
 - The splash/menu wordmark now reads **IRON MAN** and the header mark is a
   SEA logo (`src/aegis.svg`, `src/index.html`). The AEGIS by Mnilax credit,
   license and in-game Credits are unchanged.
+- Added `examples/iron-strike`, a standalone first-person shooting game built
+  on Three.js: procedural rooftop arena, HDR post pipeline (ACES + custom
+  bloom), instanced drones and its own build, server and headless tests. It
+  shares no AEGIS code or assets and is independent of the game build.
 - `scripts/serve.mjs` now listens on `0.0.0.0:$PORT` (default 4173) instead
   of `127.0.0.1:4173`, so the built game can be hosted and previewed remotely.
 - `scripts/verify.mjs` skips missing `models/**/*.blend` entries (see below).

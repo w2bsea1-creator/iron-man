@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>IRON STRIKE — rooftop repulsor defense</title>
+<link rel="icon" href="data:,">
+<style>/*__STYLE__*/</style>
+</head>
+<body data-screen="boot">
+<canvas id="stage" aria-label="First-person rooftop defense"></canvas>
+
+<div id="hurt" aria-hidden="true"></div>
+<div id="lowhp" aria-hidden="true"></div>
+
+<div id="hud" aria-hidden="true">
+  <div id="topbar">
+    <div class="sector"><span class="live"></span>SECTOR 7 <em>//</em> ROOFTOP</div>
+    <div class="stat"><small>WAVE</small><b id="wave">1</b></div>
+    <div class="stat"><small>HOSTILES</small><b id="hostiles">0</b></div>
+    <div class="stat score"><small>SCORE</small><b id="score">0</b><i id="combo">×1</i></div>
+  </div>
+
+  <div id="bossbar" hidden>
+    <div class="bossname"><span>WARDEN</span><small>HEAVY ASSAULT CARRIER</small></div>
+    <div class="bosstrack"><i id="bossfill"></i></div>
+  </div>
+
+  <div id="feed"></div>
+
+  <div id="crosshair">
+    <i class="tick t"></i><i class="tick b"></i><i class="tick l"></i><i class="tick r"></i>
+    <i class="dot"></i>
+    <div id="hitmark"><span></span><span></span></div>
+  </div>
+
+  <div id="banner"><b id="bannertitle"></b><span id="bannertext"></span></div>
+
+  <div id="vitals">
+    <div class="bar shield">
+      <span class="label">SHIELD</span>
+      <div class="track"><i id="shieldbar"></i></div>
+      <b id="shieldnum">100</b>
+    </div>
+    <div class="bar health">
+      <span class="label">INTEGRITY</span>
+      <div class="track"><i id="healthbar"></i></div>
+      <b id="healthnum">100</b>
+    </div>
+    <div class="bar heat" id="heattrack">
+      <span class="label">CORE</span>
+      <div class="track"><i id="heatbar"></i></div>
+      <b id="heatnum">READY</b>
+    </div>
+  </div>
+
+  <div id="weapon">
+    <span class="name">REPULSOR MK IV</span>
+    <span class="mode"><i>LMB</i> BOLT <em>·</em> <i>RMB</i> BLAST</span>
+  </div>
+</div>
+
+<div id="boot" class="screen">
+  <div class="panel">
+    <p class="kicker">AEGIS STRIKE PROGRAM</p>
+    <h1>IRON<br><em>STRIKE</em></h1>
+    <p class="blurb">Hold the roof. Repulsor bolts on the left, a charged blast on the
+      right. The warden arrives every fifth wave.</p>
+    <button id="deploy" class="launch"><span>Deploy</span><kbd>CLICK</kbd><i>›</i></button>
+    <dl class="controls">
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div>
+      <div><dt><kbd>SHIFT</kbd></dt><dd>Sprint</dd></div>
+      <div><dt><kbd>SPACE</kbd></dt><dd>Jump</dd></div>
+      <div><dt><kbd>LMB</kbd></dt><dd>Repulsor bolt</dd></div>
+      <div><dt><kbd>RMB</kbd></dt><dd>Hold to charge blast</dd></div>
+      <div><dt><kbd>M</kbd> / <kbd>ESC</kbd></dt><dd>Mute / pause</dd></div>
+    </dl>
+    <p class="hint">Pointer lock starts on deploy. The core overheats if you hold the trigger.</p>
+  </div>
+  <footer class="credits">
+    <span>Three.js · ACES · procedural audio</span>
+    <a href="https://github.com/Mnilax/aegis" target="_blank" rel="noopener">AEGIS</a> by
+    <a href="https://x.com/mnilax" target="_blank" rel="noopener">Mnilax</a>
+  </footer>
+</div>
+
+<div id="pause" class="screen" hidden>
+  <div class="panel small">
+    <p class="kicker">SIGNAL PAUSED</p>
+    <h2>Standing by</h2>
+    <p class="blurb">The roof is clear for the moment. Click to drop back in.</p>
+    <button id="resume" class="launch"><span>Resume</span><kbd>CLICK</kbd><i>›</i></button>
+    <div class="pauserow">
+      <button id="mute" class="ghost">Sound: on</button>
+      <button id="restart" class="ghost">Restart run</button>
+    </div>
+  </div>
+</div>
+
+<div id="dead" class="screen" hidden>
+  <div class="panel small">
+    <p class="kicker">SUIT OFFLINE</p>
+    <h2>Run over</h2>
+    <div class="results">
+      <div><small>SCORE</small><b id="rscore">0</b></div>
+      <div><small>WAVE</small><b id="rwave">1</b></div>
+      <div><small>KILLS</small><b id="rkills">0</b></div>
+      <div><small>ACCURACY</small><b id="raccuracy">0%</b></div>
+      <div><small>TIME</small><b id="rtime">0:00</b></div>
+      <div><small>BEST COMBO</small><b id="rcombo">×1</b></div>
+    </div>
+    <button id="redeploy" class="launch"><span>Redeploy</span><kbd>ENTER</kbd><i>›</i></button>
+  </div>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <div id="touchfire">FIRE</div>
+  <div id="touchcharge">BLAST</div>
+  <div id="touchjump">JUMP</div>
+</div>
+
+<noscript><p style="color:#cfe9ff;font:16px sans-serif;padding:24px">This game needs JavaScript and WebGL 2.</p></noscript>
+<script>__GAME__</script>
+</body>
+</html>
