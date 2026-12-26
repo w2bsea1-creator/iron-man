@@ -22,6 +22,11 @@ https://github.com/Mnilax/aegis · https://x.com/mnilax
 - Arc Coins economy (`src/coins.js`): patrol suits unlock with coins earned
   from incidents, enemy defeats and completed flight tricks. The first
   suit stays free; locked suits can be previewed but not launched.
+- Large assets (models/textures) are emitted as separate hashed files in
+  `dist/assets/` and fetched at boot (`url:` entries in
+  `src/assets19.js`; suit files are fetched at high priority) instead of
+  being embedded in the page, so the game shell stays small and assets
+  are immutable-cacheable. Test builds still produce a single file.
 - The splash/menu wordmark now reads **IRON MAN** and the header mark is a
   SEA logo (`src/aegis.svg`, `src/index.html`). The AEGIS by Mnilax credit,
   license and in-game Credits are unchanged.
