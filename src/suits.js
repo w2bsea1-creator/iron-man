@@ -5,7 +5,7 @@ import {wardrobe20} from './wardrobe20.js'
 // Balance and drive geometry. The three jet factors multiply radius, length,
 // and pulse frequency, in that order. No aspect of the palette affects balance.
 const manifest=[
-  ['Titan',   'Balanced',      35,102,1,   .165,[1,1,1]],
+  ['IRONMAN', 'Balanced',      35,102,1,   .165,[1,1,1]],
   ['Vector',  'High velocity', 46,146,.83, .19, [.75,1.48,1.72]],
   ['Bastion', 'Heavy impact',  30, 88,1.34,.125,[1.52,.83,.68]],
   ['Vesper',  'Interceptor',   43,138,.92, .17, [.84,1.35,1.58]],

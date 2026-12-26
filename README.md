@@ -10,9 +10,12 @@ https://github.com/Mnilax/aegis · https://x.com/mnilax
 
 ## Modifications in this edition (by SEA Presents)
 
-- Added a slim **SEA PRESENTS** footer with the AEGIS by Mnilax credit to the
-  game page (`src/index.html`), and a presentation line in the in-game
-  Credits (`src/manual.js`). No gameplay content was changed.
+- Added a slim **SEA PRESENTS** footer to the game page (`src/index.html`)
+  at the publisher's request without the credit line; the full AEGIS by
+  Mnilax credit and links remain in the in-game Credits (`src/manual.js`),
+  `CREDITS.md` and this README, as the license requires.
+- The first/default suit's display name reads **IRONMAN** in the HUD
+  (`src/suits.js`).
 - The splash/menu wordmark now reads **IRON MAN** and the header mark is a
   SEA logo (`src/aegis.svg`, `src/index.html`). The AEGIS by Mnilax credit,
   license and in-game Credits are unchanged.
