@@ -288,6 +288,11 @@ documentMock.getElementById('resume').dispatch('click')
 step(5)
 assert.equal(documentMock.body.dataset.screen, 'play', 'resume returns to the game')
 
+const summary = {
+  shots: live.stats.shots, hits: live.stats.hits,
+  kills: live.stats.kills, score: live.score, wave: live.wave
+}
+
 // Death and redeploy go through the results screen.
 live.damagePlayer(500, { x: 0, y: 1, z: 0 })
 step(120)
@@ -302,5 +307,5 @@ assert.ok(live.alive)
 console.error = originalError
 assert.deepEqual(errors, [], 'no console errors or warnings from the game')
 
-console.log(`Smoke run: ${live.stats.shots} shots, ${live.stats.hits} hits, ${live.stats.kills} kills, ` +
-  `${live.score} points on wave ${live.wave}.`)
+console.log(`Smoke run: ${summary.shots} shots, ${summary.hits} hits, ${summary.kills} kills, ` +
+  `${summary.score} points on wave ${summary.wave}, then death and redeploy.`)
