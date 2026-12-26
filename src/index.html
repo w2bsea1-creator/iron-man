@@ -3,10 +3,6 @@
 <title>IRON MAN: STEEL SKIES</title><style>/*STYLE*/</style><style>
 #seaFooter{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 14px;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.16em;color:rgba(230,244,255,.72);background:linear-gradient(transparent,rgba(4,10,18,.55));pointer-events:none}
 #seaFooter .sea{font-weight:700;letter-spacing:.42em;color:#ffc051;white-space:nowrap}
-#seaFooter .seaCredit{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#seaFooter a{color:rgba(165,243,252,.9);text-decoration:none;pointer-events:auto}
-#seaFooter a:hover{text-decoration:underline}
-@media(max-width:700px){#seaFooter .seaCredit{display:none}}
 </style></head>
 <body data-mode="boot">
 <canvas id="game"></canvas>
@@ -86,7 +82,7 @@
   <button id="prev" title="Previous armor" aria-label="Previous armor"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
   <div aria-live="polite">
    <div id="suitLabel">01 / 25</div>
-   <strong id="suitName">Titan</strong>
+   <strong id="suitName">IRONMAN</strong>
    <div id="spec">Balanced</div>
   </div>
   <button id="next" title="Next armor" aria-label="Next armor"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
@@ -234,5 +230,5 @@
 </script>
 <script>
 //!GAME
-</script><footer id="seaFooter" aria-label="Credits"><span class="sea">SEA PRESENTS</span><span class="seaCredit">AEGIS by <a href="https://github.com/Mnilax/aegis" rel="noopener noreferrer" target="_blank">Mnilax</a> &middot; <a href="https://github.com/Mnilax/aegis" rel="noopener noreferrer" target="_blank">github.com/Mnilax/aegis</a> &middot; <a href="https://x.com/mnilax" rel="noopener noreferrer" target="_blank">x.com/mnilax</a></span></footer>
+</script><footer id="seaFooter" aria-label="Credits"><span class="sea">SEA PRESENTS</span></footer>
 </body></html>
